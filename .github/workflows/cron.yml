@@ -1,0 +1,28 @@
+name: Cron Job Demo
+
+on:
+  schedule:
+    # Runs every minute
+    - cron: '58 11 * * *'
+
+  # Allows manual execution from GitHub UI
+  workflow_dispatch:
+
+jobs:
+  scheduled-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Display current date and time
+        run: |
+          echo "Cron workflow triggered!"
+          echo "Current UTC time:"
+          date -u
+
+      - name: Sample task
+        run: |
+          echo "Executing scheduled task..."
+          echo "This could be a script, backup, report generation, or health check."
