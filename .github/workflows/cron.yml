@@ -2,8 +2,8 @@ name: Cron Job Demo
 
 on:
   schedule:
-    # Runs every minute
-    - cron: '58 11 * * *'
+    # Runs  at 06:37 UTC
+    - cron: '37 6 * * *'
 
   # Allows manual execution from GitHub UI
   workflow_dispatch:
