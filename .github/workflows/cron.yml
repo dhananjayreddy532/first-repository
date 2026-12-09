@@ -1,22 +1,22 @@
-name: Cron Job Demo
+name: Windows Scheduled Workflow
 
 on:
+  schedule:
+    # Runs every 15 minutes
+    - cron: '5 5 * * *'
 
- workflow_dispatch:
+  # Allows manual execution from GitHub UI
+  workflow_dispatch:
 
 jobs:
-  scheduled-job:
+  windows-job:
     runs-on: windows-latest
 
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: Display current date and time
+      - name: Show current date and time
+        shell: powershell
         run: |
-          echo "Cron workflow triggered!"
-          echo "Current UTC time:"
-          date -u
-
-      - name: Sample task
-        run: |
-          echo "Executing scheduled task..."
-          echo "This could be a script, backup, report generation, or health check."
+          Get-Date
